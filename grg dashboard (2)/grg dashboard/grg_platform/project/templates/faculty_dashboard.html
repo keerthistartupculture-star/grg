@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard - GRG Ignite{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="dashboard-header">
+            <h1>👩‍🏫 Faculty Dashboard</h1>
+            <div>
+                <button class="btn btn-secondary" onclick="refreshDashboard()">Refresh</button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>{{ stats.total_students }}</h3>
+                <p>Total Students</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ stats.active_projects }}</h3>
+                <p>Active Projects</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ stats.completed_tasks }}</h3>
+                <p>Completed Tasks</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ ((stats.completed_tasks / stats.active_projects * 100) if stats.active_projects > 0 else 0)|round }}%</h3>
+                <p>Completion Rate</p>
+            </div>
+        </div>
+
+        <!-- Student Activities -->
+        <div>
+            <h3 style="margin-bottom: 1rem;">👥 Student Activities Overview</h3>
+            {% if students %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Department</th>
+                            <th>Total Assignments</th>
+                            <th>Completed</th>
+                            <th>Progress</th>
+                            <th>Joined Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>
+                                <strong>{{ student.name }}</strong>
+                                {% if student.student_id %}
+                                    <br><small style="color: #666;">ID: {{ student.student_id }}</small>
+                                {% endif %}
+                            </td>
+                            <td>{{ student.department or 'N/A' }}</td>
+                            <td>{{ student.total_assignments }}</td>
+                            <td>{{ student.completed_assignments }}</td>
+                            <td>
+                                {% set progress = ((student.completed_assignments / student.total_assignments * 100) if student.total_assignments > 0 else 0)|round %}
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 50px; height: 8px; background: #f0f0f0; border-radius: 4px; margin-right: 8px;">
+                                        <div style="width: {{ progress }}%; height: 100%; background: #4CAF50; border-radius: 4px;"></div>
+                                    </div>
+                                    <span style="font-size: 0.8rem;">{{ progress }}%</span>
+                                </div>
+                            </td>
+                            <td>{{ student.created_at[:10] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="text-align: center; color: #666; padding: 2rem;">No students registered yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Overview Charts -->
+    <div class="card">
+        <h3 style="margin-bottom: 2rem;">📊 Performance Overview</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                <h4 style="color: #667eea; margin-bottom: 1rem;">Student Enrollment</h4>
+                <div style="font-size: 3rem; color: #4CAF50; margin-bottom: 0.5rem;">{{ stats.total_students }}</div>
+                <p style="color: #666;">Total registered students in the incubation program</p>
+            </div>
+            <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                <h4 style="color: #667eea; margin-bottom: 1rem;">Project Activity</h4>
+                <div style="font-size: 3rem; color: #FF9800; margin-bottom: 0.5rem;">{{ stats.active_projects }}</div>
+                <p style="color: #666;">Active assignments and projects currently in progress</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function refreshDashboard() {
+    location.reload();
+}
+</script>
+{% endblock %}

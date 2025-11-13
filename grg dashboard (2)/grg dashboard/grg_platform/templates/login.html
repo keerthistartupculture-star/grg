@@ -1,0 +1,437 @@
+{% extends "base.html" %}
+
+{% block title %}Login - GRG Ignite{% endblock %}
+
+{% block content %}
+<style>
+    /* 🌟 Base Theme */
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        font-family: 'Poppins', sans-serif;
+        color: #000;
+        overflow: hidden;
+        position: relative;
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Animated Background Particles */
+    body::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        animation: particleFloat 20s ease-in-out infinite;
+        z-index: 0;
+    }
+
+    @keyframes particleFloat {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(50px, 50px) scale(1.1); }
+    }
+
+    @keyframes rotateGlow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* 🌟 Wrapper */
+    .content-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 88%; 
+        max-width: 1250px;
+        min-height: 80vh;
+        z-index: 1;
+        padding: 2rem 2.5rem;
+        box-sizing: border-box;
+        gap: 3.5rem; 
+    }
+
+    /* 🌟 Quote Section */
+    .illustration-section {
+        width: 52%; 
+        display: flex;
+        justify-content: flex-start; 
+        align-items: center;
+        text-align: left; 
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 3rem 3rem 3rem 4rem; 
+        backdrop-filter: blur(25px);
+        box-shadow: 
+            0 0 25px rgba(255, 215, 0, 0.25),
+            0 8px 32px rgba(0, 0, 0, 0.3),
+            inset 0 0 20px rgba(255, 255, 255, 0.05);
+        height: 100%;
+        border: 1px solid rgba(255, 215, 0, 0.15);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        animation: floatSection 6s ease-in-out infinite;
+        transform: translateX(-25px); 
+    }
+
+    @keyframes floatSection {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .illustration-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+        animation: rotateGlow 10s linear infinite;
+    }
+
+    .illustration-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 
+            0 0 40px rgba(255, 215, 0, 0.35),
+            0 12px 48px rgba(0, 0, 0, 0.4),
+            inset 0 0 30px rgba(255, 255, 255, 0.08);
+    }
+
+    .illustration-section p {
+        color: #FFD700;
+        font-size: 1.7rem;
+        font-weight: 600;
+        line-height: 1.6;
+        letter-spacing: 0.5px;
+        text-shadow: 
+            0 0 15px rgba(255, 215, 0, 0.5);
+        animation: fadeIn 2s ease-in-out;
+        max-width: 400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🌟 Login Form */
+    .form-section {
+        width: 48%;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 2.5rem;
+        border-radius: 20px;
+        backdrop-filter: blur(25px);
+        box-shadow: 
+            0 0 25px rgba(255, 215, 0, 0.25),
+            0 8px 32px rgba(0, 0, 0, 0.3),
+            inset 0 0 20px rgba(255, 255, 255, 0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid rgba(255, 215, 0, 0.15);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        animation: floatSection 6s ease-in-out infinite 0.5s;
+    }
+
+    .form-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+        animation: rotateGlow 15s linear infinite reverse;
+    }
+
+    .form-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 
+            0 0 40px rgba(255, 215, 0, 0.35),
+            0 12px 48px rgba(0, 0, 0, 0.4),
+            inset 0 0 30px rgba(255, 255, 255, 0.08);
+    }
+
+    .form-section h3 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        color: #FFD700;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .form-group {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    label,option{
+        font-weight: 600;
+        color: #fff;
+        display: block;
+        margin-bottom: 0.4rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        margin-bottom: 1rem;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        position: relative;
+        box-sizing: border-box;
+    }
+
+    input::placeholder {
+        color: #e6e6e6;
+        transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+        box-shadow: 
+            0 0 10px #FFD700,
+            0 0 20px rgba(255, 215, 0, 0.3),
+            inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.2);
+        border-color: #FFD700;
+        transform: translateY(-2px);
+    }
+
+    input:focus::placeholder {
+        color: #FFD700;
+        transform: translateX(5px);
+    }
+
+    select {
+        cursor: pointer;
+    }
+
+    select option {
+        background: #1a1a1a;
+        color: #fff;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        border: none;
+        color: #000;
+        padding: 12px 0;
+        font-weight: bold;
+        font-size: 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 
+            0 4px 15px rgba(255, 215, 0, 0.4),
+            0 2px 8px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        margin-top: 0.5rem;
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.1);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-primary:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+        color: #FFD700;
+        box-shadow: 
+            0 0 20px #FFD700,
+            0 0 40px rgba(255, 215, 0, 0.4),
+            0 8px 24px rgba(0, 0, 0, 0.4);
+        transform: translateY(-3px);
+    }
+
+    .btn-primary:active {
+        transform: translateY(-1px);
+        box-shadow: 
+            0 0 15px #FFD700,
+            0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 1rem;
+        position: relative;
+        z-index: 1;
+        padding-top: 1rem;
+        border-top: 2px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .register-link p {
+        color: rgba(255, 255, 255, 0.8);
+        margin: 0;
+    }
+
+    .register-link a {
+        color: #FFD700;
+        text-decoration: none;
+        font-weight: bold;
+        position: relative;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .register-link a::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #FFD700, #FFA500);
+        transition: width 0.3s ease;
+    }
+
+    .register-link a:hover {
+        color: #FFA500;
+        transform: translateX(3px);
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .register-link a:hover::after {
+        width: 100%;
+    }
+
+    /* 🌟 Responsive */
+    @media (max-width: 900px) {
+        .content-wrapper {
+            flex-direction: column;
+            height: auto;
+            padding: 2rem 1rem;
+            gap: 2rem;
+        }
+
+        .illustration-section, .form-section {
+            width: 100%;
+            margin-bottom: 2rem;
+            height: auto;
+            animation: none;
+        }
+
+        .illustration-section p {
+            font-size: 1.4rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.6rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .illustration-section p {
+            font-size: 1.2rem;
+        }
+
+        .form-section {
+            padding: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        input, select {
+            padding: 10px;
+        }
+    }
+</style>
+
+<div class="glow-bg"></div>
+
+<div class="content-wrapper">
+
+    <!-- 🌟 Left Quote Section -->
+    <div class="illustration-section">
+        <p>Together we innovate, educate, and elevate — the future begins with your login</p>
+    </div>
+
+    <!-- 🌟 Right Form Section -->
+    <div class="form-section">
+        <h3>🔐 Login</h3>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="user_type">👤 User Type:</label>
+                <select id="user_type" name="user_type" required>
+                    <option value="">Select User Type</option>
+                    <option value="admin">Admin</option>
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">📧 Email Address:</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">🔒 Password:</label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="btn-primary">🚀 Login</button>
+        </form>
+
+        <div class="register-link">
+            <p>Don't have an account? 
+                <a href="{{ url_for('register') }}">Register here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
